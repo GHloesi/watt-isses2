@@ -658,6 +658,79 @@
 	#drawHint {
 		overflow-wrap: anywhere
 	}
+
+	#pinError {
+		color: #a3361c;
+		font-size: 15px
+	}
+
+	#entry #choices button {
+		width: auto;
+		margin: 3px
+	}
+
+	#entry #choices h2 {
+		font-size: 16px
+	}
+
+	#entry #pin {
+		letter-spacing: .5em
+	}
+
+	#doneTyping {
+		display: none
+	}
+
+	#word {
+		font-size: 16px
+	}
+
+	#game.running.typing {
+		position: fixed;
+		inset: var(--top, 0px) 0 auto;
+		height: var(--vh, 100dvh);
+		padding: 4px 8px;
+		display: flex;
+		background: #fff9ed;
+		z-index: 3;
+		box-sizing: border-box
+	}
+
+	.running.typing header,
+	.running.typing #chat,
+	.running.typing #switcher,
+	.running.typing #title,
+	.running.typing #answers article,
+	.running.typing #visual>.row,
+	.running.typing #manage {
+		display: none !important
+	}
+
+	.running.typing #play {
+		display: flex;
+		flex-direction: column;
+		gap: 0
+	}
+
+	.running.typing #visual {
+		flex: 1
+	}
+
+	.running.typing #answers {
+		flex: none
+	}
+
+	.running.typing #guess .row {
+		flex-wrap: nowrap
+	}
+
+	.running.typing #word {
+		min-width: 0
+	}
+
+	.running.typing #doneTyping {
+		display: block
+	}
 </style>
 <div id="recover" hidden><span id="reason"></span> <button id="retry" class="primary">Raum reaktivieren</button></div>
 <dialog id="about" aria-labelledby="how">
@@ -674,11 +747,11 @@
 		<li>Ein Punkt für den Treffer! Mit „Nächste Runde“ übernimmt die Gewinnerin oder der Gewinner.</li>
 	</ol>
 	<p><b>Sprachchat</b> · Wer mithören und mitreden möchte, schaltet ihn ein und erlaubt das Mikrofon. Alle im Sprachchat hören dich. Mit „Mikro an“ schaltest du dich stumm. „Sprachchat an“ beendet Senden und Hören. Das Spiel zeichnet keine Gespräche auf.</p>
-	<small>Bei Abbruch im offenen Tab auf ↻ tippen. Dein Platz bleibt zehn Minuten frei. Den Sprachchat danach erneut einschalten.</small>
-	<footer><b>Creator · Watt-isses v3.1</b><br>Spielidee und Gestaltung Stefan L.für den Familienkreis<br>Stefan Löseke flyloetrump vibecoding · Dezember 2026</footer>
+	<small>Bei Abbruch im offenen Tab auf ↻ tippen. Nach einem Neuladen den Raum erneut betreten, den Offline-Namen wählen und die zweistellige PIN eingeben. Der Platz bleibt bis zum Raumende erhalten. Der Tab der Spielleitung muss geöffnet bleiben. Den Sprachchat danach erneut einschalten.</small>
+	<footer><b>Created · Watt-isses 3.2 </b><br>Spielidee und Gestaltung für Familienkreis <br>Stefan Löseke vibecoding · Dezember 2026</footer>
 </dialog>
 <main id="entry">
-	<div class="credit">Stefan L. Watt-isses · v3.1<button id="aboutStart" aria-label="Spielanleitung und Creator-Ecke">i</button></div><span id="badge">ZWEI SPIELE · EIN RAUM</span>
+	<div class="credit">Watt-isses v3.2 Stefan L.<button id="aboutStart" aria-label="Spielanleitung und Creator-Ecke">i</button></div><span id="badge">ZWEI SPIELE · EIN RAUM</span>
 	<h1>Watt-isses <span style="color:#e9613c">&amp; Mal watte hörst</span></h1>
 	<p>Fotos erraten oder nach Gehör zeichnen. Die Spielleitung kann jederzeit das Spiel wechseln.</p>
 	<article>
@@ -690,13 +763,17 @@
 				<option value="photo">Watt-isses</option>
 			</select></label><button id="create" class="primary">Raum öffnen</button>
 		<hr>
-		<form id="join"><small>Für die Namensauswahl kannst du das Namensfeld leer lassen.</small><label>Raumcode<input id="key" maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters" autocorrect="off"></label><button id="enter">Raum betreten</button></form>
+		<form id="join"><small id="prejoin">Für die Namensauswahl kannst du das Namensfeld leer lassen.</small><label>Raumcode<input id="key" maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters" autocorrect="off"></label>
+			<div hidden id="pinArea"><label><span id="pinTitle"></span><input id="pin" inputmode="numeric" type="password" maxlength="2" autocomplete="off" placeholder="••" enterkeyhint="go"></label><small>Zwei Ziffern von 00 bis 99. Merke sie dir für diesen Raum. Nutze keine persönliche Geheimzahl aus anderen Anwendungen.</small>
+				<p id="pinError" role="alert"></p>
+			</div><button id="enter">Raum betreten</button>
+		</form>
 	</article>
 	<aside>Nur mit vertrauten Personen spielen. Wer den Code kennt, kann beitreten und Bilder sehen. Das erste Gerät bleibt während des Spiels im Raum. Verbindung über PeerJS und WebRTC.</aside>
 </main>
 <main hidden id="game">
 	<header><button id="code" title="Einladung kopieren"></button><button id="sound">Effekte an</button><button id="sync" aria-label="Verbindung erneuern">↻</button><button id="exit">Verlassen</button>
-		<div class="credit">v3.1<button id="aboutGame" aria-label="Spielanleitung und Creator-Ecke">i</button></div>
+		<div class="credit">v3.2<button id="aboutGame" aria-label="Spielanleitung und Creator-Ecke">i</button></div>
 	</header>
 	<div id="chat"><button id="voice">Sprachchat aus</button><button id="muteMic" hidden>Mikro an</button><button hidden id="playAudio">Audio starten</button><span id="voiceNote" role="status"></span></div>
 	<button id="switcher" hidden></button>
@@ -748,11 +825,11 @@
 						<div id="wait"></div>
 					</div>
 				</div>
-				<div class="row"><button id="launch" class="primary" hidden>Bild für alle starten</button><button id="step" class="primary" hidden></button><button id="solve" hidden>Auflösen</button><button id="next" class="primary" hidden>Nächste Runde →</button></div>
+				<div class="row"><button id="launch" class="primary" hidden>Bild für alle starten</button><button id="step" class="primary" hidden></button><button hidden id="replacePhoto">Foto neu wählen</button><button id="solve" hidden>Auflösen</button><button id="next" class="primary" hidden>Nächste Runde →</button></div>
 			</div>
 			<div id="answers">
 				<form id="guess" hidden>
-					<div class="row"><input id="word" maxlength="80" placeholder="Dein Tipp …" aria-label="Dein Tipp" autocomplete="off"><button class="primary">Senden</button></div>
+					<div class="row"><input id="word" maxlength="80" placeholder="Dein Tipp …" aria-label="Dein Tipp" autocomplete="off"><button class="primary">Senden</button><button type="button" id="doneTyping" aria-label="Eingabe schließen">✕</button></div>
 					<aside>Zum Diktieren das Mikrofon der Tastatur antippen.</aside>
 				</form>
 				<article>
@@ -1382,7 +1459,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		ending = false
 	const clients = new Map(),
 		tokens = new Map()
-	let token = random() + random() + random(),
+	let token = '',
 		ac, muted = false,
 		connecting = false,
 		paused = false,
@@ -1421,7 +1498,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	$('sound').onclick = () => { muted = !muted;
 		$('sound').textContent = muted ? 'Effekte aus' : 'Effekte an'; if (!muted) tone() }
 
-	function resize() { document.documentElement.style.setProperty('--vh', (window.visualViewport?.height || innerHeight) + 'px') }
+	function resize() {
+		const v = window.visualViewport,
+			style = document.documentElement.style
+		style.setProperty('--vh', (v?.height || innerHeight) + 'px')
+		style.setProperty('--top', (v?.offsetTop || 0) + 'px')
+	}
+	window.visualViewport?.addEventListener('scroll', resize)
+
+	function typing(on) { $('game').classList.toggle('typing', on);
+		resize() }
+	$('word').onfocus = () => typing(true)
+	$('guess').onpointerdown = e => { if (e.target.tagName === 'BUTTON') e.preventDefault() }
+	$('word').onblur = () => typing(false)
+	$('doneTyping').onclick = () => $('word').blur()
 	window.visualViewport?.addEventListener('resize', resize);
 	window.addEventListener('resize', resize);
 	resize()
@@ -2025,6 +2115,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		}
 		if (match) return sketchAction(id, d)
 		let valid = typeof d.pic === 'string' && d.pic.startsWith('data:image/jpeg;base64,') && d.pic.length < 900000
+		if (maker && live && d.type === 'replacePhoto') return resetRound(id)
 		if (maker && d.type === 'start' && room.phase === 'setup' && valid && ['zoom', 'brush', 'tiles'].includes(d.mode)) {
 			room.phase = 'live';
 			room.mode = d.mode;
@@ -2048,14 +2139,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		} else if (maker && room.phase === 'end' && d.type === 'next') resetRound(room.players.some(x => x.id === room.win?.id && !x.away) ? room.win.id : id)
 		else if (id === my && host && d.type === 'pass' && room.players.some(x => x.id === d.who)) resetRound(d.who)
 	}
-	const grace = 600000
+	const seats = new Map(),
+		waiting = new Set()
+	const canonical = n => n.trim().normalize('NFC').toLocaleLowerCase('de')
+
+	function refreshSeats() { for (const refresh of waiting) refresh() }
 
 	function attach(c) {
-		let id, seen = Date.now()
-		const secret = String(c.metadata?.token || '')
-		if (!/^[A-Z2-9]{24}$/.test(secret)) { c.close(); return }
+		let id, seen = Date.now(),
+			closed = false
+		const offer = (error = '') => {
+			if (id || closed) return
+			const choose = room.names.filter(n => !room.players.some(p => canonical(p.name) === canonical(n)))
+			const offline = room.players.filter(p => p.away && seats.has(p.id)).map(p => p.name)
+			send(c, { choose, offline, error })
+		}
 
 		function drop() {
+			closed = true;
+			waiting.delete(offer);
 			clearInterval(watch)
 			if (!id || clients.get(id) !== c) return
 			clients.delete(id)
@@ -2063,47 +2165,67 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			if (!p) return
 			p.addr = '';
 			p.away = Date.now()
-			publish()
-			setTimeout(() => {
-				if (!p.away || Date.now() - p.away < grace || clients.has(id)) return
-				tokens.delete(secret);
-				room.players = room.players.filter(x => x !== p)
-				if (room.maker === id) { if (match) newSketch(my);
-					else resetRound(my) } else publish()
-			}, grace + 100)
+			publish();
+			refreshSeats()
 		}
 		const watch = setInterval(() => { if (Date.now() - seen > 24000) { drop();
-				c.close() } }, 5000)
+				c.close() } }, 4000)
 
-		function admit(name) {
-			id = tokens.get(secret)
-			if (!id) {
-				name = String(name || '').trim().slice(0, 24)
-				if (!name || room.players.some(x => x.name.toLowerCase() === name.toLowerCase())) {
-					send(c, { choose: available(), error: 'Bitte einen freien Namen wählen.' });
-					return
-				}
-				id = random();
-				tokens.set(secret, id);
-				room.players.push({ id, name, score: 0, tips: [] })
-			}
-			const p = room.players.find(x => x.id === id)
+		function occupy(p, secret, continuing) {
+			id = p.id
+			const seat = seats.get(id)
+			tokens.delete(seat.token);
+			seat.token = secret;
+			tokens.set(secret, id)
+			seat.bad = 0;
+			seat.until = 0
+			waiting.delete(offer);
 			delete p.away;
 			p.addr = ''
-			let old = clients.get(id);
+			const old = clients.get(id);
 			clients.set(id, c);
 			if (old && old !== c) old.close()
-			send(c, { id });
+			send(c, { id, session: secret });
 			publish();
-			if (latest && id !== room.maker) send(c, { pic: latest, round: room.round })
+			refreshSeats()
+			if (latest && (id !== room.maker || !continuing || room.phase === 'end')) send(c, { pic: latest, round: room.round })
 		}
-		const available = () => room.names.filter(n => !room.players.some(x => x.name.toLowerCase() === n.toLowerCase()))
-		c.on('open', () => { seen = Date.now(); if (tokens.has(secret) || c.metadata.name) admit(c.metadata.name);
-			else send(c, { choose: available() }) })
+
+		function join(d) {
+			const name = String(d.join || '').trim().slice(0, 24)
+			if (!name || typeof d.pin !== 'string' || !/^\d{2}$/.test(d.pin)) return offer('Name und zwei Ziffern eingeben.')
+			let p = room.players.find(x => canonical(x.name) === canonical(name))
+			if (p) {
+				if (!p.away || !seats.has(p.id)) return offer('Der Name ist noch online. Bei einem Abbruch kurz warten.')
+				const seat = seats.get(p.id)
+				if (seat.until > Date.now()) return offer('Bitte warte noch ' + Math.ceil((seat.until - Date.now()) / 1000) + ' Sekunden.')
+				if (d.pin !== seat.pin) {
+					if (++seat.bad >= 3) { seat.bad = 0;
+						seat.until = Date.now() + 30000; return offer('Drei Fehlversuche. Bitte 30 Sekunden warten.') }
+					return offer('Die PIN stimmt nicht. Bitte erneut eingeben.')
+				}
+			} else {
+				if (d.returning) return offer('Dieser Platz ist nicht mehr verfügbar.')
+				p = { id: random(), name, score: 0, tips: [] };
+				room.players.push(p);
+				seats.set(p.id, { pin: d.pin })
+			}
+			occupy(p, random() + random() + random(), false)
+		}
+		c.on('open', () => { seen = Date.now() })
 		c.on('data', d => {
+			if (closed) return
 			seen = Date.now()
 			if (d?.ping) { send(c, { pong: true }); return }
-			if (!id) { if (d?.join) admit(d.join); return }
+			if (!id) {
+				if (d?.hello) {
+					const p = room.players.find(x => x.id === tokens.get(d.resume))
+					if (p) occupy(p, d.resume, true)
+					else { waiting.add(offer);
+						offer(d.resume ? 'Bitte mit deiner PIN neu einsteigen.' : '') }
+				} else if (d?.join) join(d)
+				return
+			}
 			if (clients.get(id) === c) receive(id, d)
 		})
 		c.on('close', drop);
@@ -2133,28 +2255,57 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		$('create').disabled = false;
 		notice('')
 	}
+	let offlineNames = []
+
+	function seatMode() {
+		const again = offlineNames.some(n => canonical(n) === canonical($('nick').value))
+		$('pinTitle').textContent = again ? 'Deine bisherige PIN' : 'Neue PIN wählen'
+		$('enter').textContent = again ? 'Wieder einsteigen' : 'Mitspielen'
+	}
+	$('nick').oninput = () => { if (!$('pinArea').hidden) seatMode() }
 
 	function choose(d) {
-		ready();
+		ready()
+		if (view) { view = null;
+			token = '';
+			show('game', false);
+			show('entry', true);
+			$('game').classList.remove('running') }
 		show('gameLabel', false);
 		show('create', false);
 		show('roster', false);
-		show('choices', true)
+		show('choices', true);
+		show('pinArea', true);
+		show('prejoin', false)
 		$('key').readOnly = true;
-		$('enter').disabled = false;
-		$('enter').textContent = 'Mitspielen'
-		$('choices').replaceChildren()
-		$('choices').append(d.choose.length ? 'Namen antippen oder selbst eingeben ' : 'Gib deinen Namen ein.')
-		for (let n of d.choose) button($('choices'), n, () => { $('nick').value = n;
-			joinName() })
-		notice(d.error || '')
+		$('enter').disabled = false
+		const el = $('choices');
+		el.replaceChildren();
+		offlineNames = d.offline || []
+		const select = n => { $('nick').value = n;
+			$('pin').value = '';
+			seatMode();
+			$('pin').focus() }
+		if (offlineNames.length) {
+			item(el, 'h2', 'Wieder einsteigen')
+			for (const n of offlineNames) button(el, n, () => select(n))
+		}
+		item(el, 'h2', 'Neu mitspielen')
+		for (const n of d.choose) button(el, n, () => select(n))
+		el.append(' Gib einen freien Namen ein. Falls dein alter Name fehlt, warte bis zu 30 Sekunden.')
+		seatMode()
+		if (d.error) { $('pin').value = '';
+			$('pinError').textContent = d.error }
 	}
 
 	function joinName() {
-		const n = $('nick').value.trim()
-		if (!n) return notice('Bitte einen Namen eingeben.')
-		guestName = n;
-		send(up, { join: n })
+		const n = $('nick').value.trim(),
+			pin = $('pin').value
+		if (!n || !/^\d{2}$/.test(pin)) { $('pinError').textContent = 'Bitte Name und genau zwei Ziffern eingeben.'; return }
+		$('pinError').textContent = '';
+		guestName = n
+		send(up, { join: n, pin, returning: offlineNames.some(x => canonical(x) === canonical(n)) })
+		$('pin').value = ''
 	}
 
 	function dial() {
@@ -2162,7 +2313,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		if (mic || waitingMic) stopVoice()
 		connecting = true;
 		$('retry').disabled = true
-		const dest = 'watt-v3-' + code
+		const dest = 'watt-v32-' + code
 		timer = setTimeout(() => { if (connecting) lost('Keine Antwort. Zuerst das Startgerät verbinden.') }, 19000)
 		if (host && peer && !peer.destroyed && room) {
 			if (peer.disconnected) { try { peer.reconnect(); return } catch {} } else { ready();
@@ -2194,23 +2345,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				} else publish()
 				return
 			}
-			const c = up = current.connect(dest, { reliable: true, metadata: { token, name: guestName } })
-			c.on('open', () => { if (c === up) lastPing = Date.now() })
+			const c = up = current.connect(dest, { reliable: true, metadata: { version: 32 } })
+			c.on('open', () => { if (c === up) { lastPing = Date.now();
+					send(c, { hello: true, resume: token }) } })
 			c.on('data', d => {
 				if (c !== up) return
 				lastPing = Date.now()
+				if (d.pong && paused && view) { ready(); return }
 				if (d.choose) { choose(d); return }
-				if (d.id) { my = d.id; return }
+				if (d.id) { my = d.id;
+					token = d.session;
+					$('pin').value = ''; return }
 				if (d.state) {
 					const resumed = paused || connecting
 					ready();
 					update(d.state)
-					if (resumed && view.maker === my && view.phase === 'live') { ending = false;
+					if (resumed && photo && view.maker === my && view.phase === 'live') { ending = false;
 						dirty = true }
 				}
 				if (d.pic && d.round === view?.round) { display(d.pic); if (view.phase === 'live') tone() }
 			})
-			const broken = () => { if (c === up) lost('Verbindung verloren. Dein Platz bleibt 10 Minuten frei.') }
+			const broken = () => { if (c === up) lost('Verbindung verloren. Dein Platz bleibt bis zum Raumende frei.') }
 			c.on('close', broken);
 			c.on('error', broken)
 		})
@@ -2234,8 +2389,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		send(up, { ping: 1 })
 	}
 	setInterval(check, 5000)
-	document.addEventListener('visibilitychange', () => { if (!document.hidden) { resize();
-			check() } })
+	document.addEventListener('visibilitychange', () => { if (!document.hidden) { resize(); if (!host && view && token && !connecting && (paused || !up?.open || Date.now() - lastPing > 21000)) dial();
+			else check() } })
 	window.addEventListener('offline', () => { if (peer) lost('Gerät offline.') })
 	$('retry').onclick = $('sync').onclick = () => { if (code) dial() }
 	$('create').onclick = () => connect(true)
@@ -2273,6 +2428,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			$('manage').open = false }
 
 
+		if (s.sketch) typing(false)
 		if (!view) { window.scrollTo?.(0, 0);
 			clearTimeout(timer);
 			notice('');
@@ -2315,9 +2471,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		$('wait').textContent = setup ? (mine ? 'Hier erscheint dein Foto' : 'Warten auf ' + name + ' …') : 'Bild wird geladen …'
 		show('setup', mine && setup);
 		show('launch', mine && setup && photo)
-		show('step', mine && live && s.mode !== 'brush');
-		show('solve', mine && live);
+		show('replacePhoto', mine && live && !photo);
+		show('step', mine && live && photo && s.mode !== 'brush');
+		show('solve', mine && live && photo);
 		show('next', mine && end)
+		if (mine || !live) typing(false);
 		show('guess', !mine && live);
 		show('result', end)
 		$('result').textContent = s.win ? s.win.name + ' hat es erraten' + (s.win.text ? ' · ' + s.win.text : '') + (person(s.win.id) ? ' · Nächstes Bild von ' + s.win.name : '') : 'Runde ohne Treffer'
@@ -2350,8 +2508,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		$('list').scrollTop = scroll
 		$('foot').textContent = host ? 'Dein Gerät hält den Raum offen. Bitte im Vordergrund lassen.' : 'Raumcode antippen, um den Link zu kopieren.'
 	}
-	$('guess').onsubmit = e => { e.preventDefault(); let text = $('word').value.trim(); if (text) { transmit({ type: 'guess', text });
-			$('word').value = '' } }
+	$('guess').onsubmit = e => { e.preventDefault(); let text = $('word').value.trim(); if (text && !paused) { transmit({ type: 'guess', text });
+			$('word').value = '';
+			$('word').blur();
+			typing(false) } }
 
 	function display(pic) {
 		const n = ++seq,
@@ -2453,6 +2613,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		if ($('mode').value === 'brush') { $('frame').style.setProperty('--guide', 'url(' + src.toDataURL('image/jpeg', .6) + ')');
 			$('frame').classList.add('guide') }
 	}
+	$('replacePhoto').onclick = () => { if (confirm('Das ursprüngliche Foto ist nach dem Neuladen nicht mehr auf diesem Gerät verfügbar. Neue Fotorunde starten?')) transmit({ type: 'replacePhoto' }) }
 	$('step').onclick = () => { if (!(paused && !host) && level < 9) { level++;
 			masked();
 			transmit({ type: 'frame', pic: jpeg() }) } }
@@ -2484,7 +2645,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			focusX = x / cv.width;
 			focusY = y / cv.height;
 			prepare() }
-		if (view.phase === 'live' && view.mode === 'brush' && !ending) { previous = null;
+		if (photo && view.phase === 'live' && view.mode === 'brush' && !ending) { previous = null;
 			last = e.pointerId;
 			cv.setPointerCapture(last);
 			rub(e) }
